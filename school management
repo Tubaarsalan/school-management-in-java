@@ -1,0 +1,68 @@
+import java.util.*;
+
+class Student {
+    int id;
+    String name;
+    String grade;
+
+    Student(int id, String name, String grade) {
+        this.id = id;
+        this.name = name;
+        this.grade = grade;
+    }
+
+    public String toString() {
+        return id + " - " + name + " (" + grade + ")";
+    }
+}
+
+public class Main {
+    static Scanner sc = new Scanner(System.in);
+    static ArrayList<Student> students = new ArrayList<>();
+
+    public static void main(String[] args) {
+        while (true) {
+            System.out.println("\n--- School Management System ---");
+            System.out.println("1. Add Student");
+            System.out.println("2. View Students");
+            System.out.println("3. Remove Student");
+            System.out.println("4. Exit");
+            System.out.print("Choose option: ");
+            int choice = sc.nextInt();
+
+            switch (choice) {
+                case 1 -> addStudent();
+                case 2 -> viewStudents();
+                case 3 -> removeStudent();
+                case 4 -> System.exit(0);
+                default -> System.out.println("Invalid choice!");
+            }
+        }
+    }
+
+    static void addStudent() {
+        System.out.print("Enter ID: ");
+        int id = sc.nextInt();
+        sc.nextLine();
+        System.out.print("Enter Name: ");
+        String name = sc.nextLine();
+        System.out.print("Enter Grade: ");
+        String grade = sc.nextLine();
+
+        students.add(new Student(id, name, grade));
+        System.out.println("Student added!");
+    }
+
+    static void viewStudents() {
+        System.out.println("\n--- Student List ---");
+        if (students.isEmpty()) System.out.println("No students found!");
+        else students.forEach(System.out::println);
+    }
+
+    static void removeStudent() {
+        System.out.print("Enter ID to remove: ");
+        int id = sc.nextInt();
+        students.removeIf(s -> s.id == id);
+        System.out.println("Student removed (if existed).");
+    }
+}
